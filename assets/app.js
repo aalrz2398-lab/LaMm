@@ -8,7 +8,7 @@ const menu = [
   { id:'steak', cat:'برجر', en:'Steak', ar:'استيك | Steak', img:'steak.jpg', options:[['وجبة',37],['سندوتش',27]] },
   { id:'spiced', cat:'فرايز وإضافات', en:'SPICED FRIES', ar:'فرايز مبهر', img:'fr.jpg', options:[['طلب',8]] },
   { id:'truffle', cat:'فرايز وإضافات', en:'TRUFFLE FRIES', ar:'فرايز ترافل', img:'tr.jpg', options:[['طلب',26]] },
-  { id:'choco', cat:'فرايز وإضافات', en:'CHOCO CRUMBLE', ar:'شوكو كرمبل', img:'ha.jpg', options:[['طلب',26]] },
+  { id:'parmesan', cat:'فرايز وإضافات', en:'PARMESAN', ar:'برميزان', img:null, options:[['طلب',26]] },
   { id:'sauces', cat:'فرايز وإضافات', en:'SAUCES', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
 ];
 const cart = {};
@@ -20,7 +20,7 @@ function renderMenu() {
     <section><h2 class="section reveal">${cat}</h2><div class="grid">
     ${menu.filter(m => m.cat === cat).map((item, i) => `
       <article class="card reveal" style="transition-delay:${(i % 3) * 90}ms">
-        <div class="img-wrap"><img src="${item.img}" alt="${item.en}" loading="lazy"></div>
+        ${item.img ? `<div class="img-wrap"><img src="${item.img}" alt="${item.en}" loading="lazy"></div>` : `<div class="no-img">🧀<span>${item.ar}</span></div>`}
         <h3>${item.en}</h3><h4>${item.ar}</h4>
         <div class="options">${item.options.map(([label, price]) => `<button class="add-btn" data-id="${item.id}" data-label="${label}" data-price="${price}"><span>${label} · ${price} ر.س</span><span class="plus">+ أضف</span></button>`).join('')}</div>
       </article>`).join('')}
