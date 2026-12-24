@@ -9,34 +9,35 @@
 <body>
 <main class="page">
   <header class="hero reveal visible">
-    <p class="menu-word">MENU</p>
+    <button id="lang-toggle" class="qr-btn" type="button" style="margin-bottom:14px">🌐 English</button>
+    <p class="menu-word" id="menu-word">MENU</p>
     <h1>LAM SMASH BURGER</h1>
-    <p>منيو لام سماش الحديث — أضف أصنافك إلى السلة واطلب عبر واتساب</p>
+    <p id="hero-sub">منيو لام سماش الحديث — أضف أصنافك إلى السلة واطلب عبر واتساب</p>
   </header>
   <div id="menu"></div>
   <section class="qr-section reveal" id="qr">
-    <h2>📷 امسح رمز QR لفتح المنيو</h2>
-    <p>وجّه كاميرا جوالك إلى الرمز لفتح موقع LAM SMASH مباشرة</p>
-    <a href="https://aalrz2398-lab.github.io/LaMm/" aria-label="رابط موقع LAM SMASH">
-      <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=https%3A%2F%2Faalrz2398-lab.github.io%2FLaMm%2F" alt="رمز QR لموقع LAM SMASH https://aalrz2398-lab.github.io/LaMm/" width="260" height="260">
+    <h2 id="qr-title">📷 امسح رمز QR لفتح المنيو</h2>
+    <p id="qr-sub">وجّه كاميرا جوالك إلى الرمز لفتح موقع LAM SMASH مباشرة</p>
+    <a href="https://aalrz2398-lab.github.io/LaMm/" aria-label="LAM SMASH">
+      <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=https%3A%2F%2Faalrz2398-lab.github.io%2FLaMm%2F" alt="QR LAM SMASH">
     </a>
     <p class="qr-url" dir="ltr">https://aalrz2398-lab.github.io/LaMm/</p>
     <div class="qr-actions">
-      <a class="qr-btn" href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data=https%3A%2F%2Faalrz2398-lab.github.io%2FLaMm%2F" download="lamsmash-qr.png" target="_blank" rel="noreferrer">⬇ تحميل رمز QR</a>
-      <button class="qr-btn" type="button" onclick="window.print()">🖨 طباعة رمز QR</button>
+      <a id="qr-download" class="qr-btn" href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data=https%3A%2F%2Faalrz2398-lab.github.io%2FLaMm%2F" download="lamsmash-qr.png" target="_blank" rel="noreferrer">⬇ تحميل رمز QR</a>
+      <button id="qr-print" class="qr-btn" type="button" onclick="window.print()">🖨 طباعة رمز QR</button>
     </div>
   </section>
 </main>
-<button id="cart-fab" class="cart-fab">🛒 السلة<span id="cart-count" class="cart-count" style="display:none">0</span></button>
-<a class="call" href="tel:0580110139">📞 اتصل الحين</a>
+<button id="cart-fab" class="cart-fab"><span id="cart-label">🛒 السلة</span><span id="cart-count" class="cart-count" style="display:none">0</span></button>
+<a id="call-btn" class="call" href="tel:0580110139">📞 اتصال</a>
 <div id="toast" class="toast" hidden></div>
 <div id="overlay" class="overlay" hidden>
   <aside class="drawer">
-    <div class="drawer-head"><h2>🛒 سلة الطلب</h2><button id="close-cart" class="close">✕</button></div>
+    <div class="drawer-head"><h2 id="cart-title">سلة الطلب</h2><button id="close-cart" class="close">✕</button></div>
     <div id="cart-body"></div>
-    <a id="order-btn" class="order-btn" href="https://wa.me/966580110139" target="_blank" rel="noreferrer" style="display:none">طلب عبر واتساب 💬</a>
+    <a id="order-btn" class="order-btn" href="https://wa.me/966580110139" target="_blank" rel="noreferrer" style="display:none">إرسال الطلب عبر واتساب 💬</a>
   </aside>
 </div>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
