@@ -1,28 +1,35 @@
-// منيو LAM SMASH الحديث — سلة وطلب واتساب 0580110139
+// منيو LAM SMASH — عربي / English، سلة وطلب واتساب 0580110139
 const WHATSAPP = '966580110139';
 const menu = [
   { id:'lam', cat:'برجر', en:'LAM SMASH BURGER', ar:'برجر لام سماش', img:'sh.jpg', options:[['وجبة',35],['برقر',25]] },
   { id:'bacon', cat:'برجر', en:'LAM SMASH BACON BURGER', ar:'برجر لام سماش بيكن', img:'bk.jpg', options:[['وجبة',36],['برقر',27]] },
   { id:'maple', cat:'برجر', en:'MAPLE CHICKEN BURGER', ar:'برجر ميبل دجاج', img:'me.jpg', options:[['وجبة',36],['برقر',27]] },
   { id:'classic', cat:'برجر', en:'CLASSIC CHICKEN BURGER', ar:'برجر دجاج كلاسيك', img:'cl.jpg', options:[['وجبة',30],['برقر',20]] },
-  { id:'steak', cat:'برجر', en:'Steak', ar:'استيك | Steak', img:'steak.jpg', options:[['وجبة',37],['سندوتش',27]] },
+  { id:'steak', cat:'برجر', en:'STEAK SANDWICH', ar:'استيك', img:'steak.jpg', options:[['وجبة',37],['سندوتش',27]] },
   { id:'spiced', cat:'فرايز وإضافات', en:'SPICED FRIES', ar:'فرايز مبهر', img:'fr.jpg', options:[['طلب',8]] },
   { id:'truffle', cat:'فرايز وإضافات', en:'TRUFFLE FRIES', ar:'فرايز ترافل', img:'tr.jpg', options:[['طلب',26]] },
-  { id:'parmesan', cat:'فرايز وإضافات', en:'PARMESAN', ar:'برميزان', img:'parmesan.jpg', options:[['طلب',26]] },
-  { id:'sauces', cat:'فرايز وإضافات', en:'SAUCES', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
+  { id:'parmesan', cat:'فرايز وإضافات', en:'PARMESAN FRIES', ar:'برميزان فرايز', img:'parmesan.jpg', options:[['طلب',26]] },
+  { id:'sauces', cat:'فرايز وإضافات', en:'LAM SMASH SAUCE + CLASSIC SAUCE', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
 ];
+const T = {
+  ar:{dir:'rtl',toggle:'English',menuWord:'MENU',hero:'منيو لام سماش برجر — اختر صنفك وأضفه للسلة ثم اطلب عبر واتساب',qrTitle:'امسح الرمز لفتح المنيو',qrSub:'شارك رمز QR أو اطبعه لوضعه على الطاولات',qrDownload:'⬇ تحميل رمز QR',qrPrint:'🖨 طباعة الرمز',cart:'🛒 السلة',call:'📞 اتصال',cartTitle:'سلة الطلب',order:'إرسال الطلب عبر واتساب 💬',add:'أضف',currency:'ر.س',empty:'السلة فارغة — أضف صنفاً من المنيو',total:'الإجمالي',cats:{'برجر':'برجر','فرايز وإضافات':'فرايز وإضافات'},labels:{'وجبة':'وجبة','برقر':'برقر','سندوتش':'سندوتش','طلب':'طلب'},added:(n,l)=>`أُضيف ${n} (${l}) إلى السلة 🛒`,waHead:'طلب جديد من منيو LAM SMASH 🍔',waTotal:'الإجمالي'},
+  en:{dir:'ltr',toggle:'العربية',menuWord:'MENU',hero:'LAM SMASH BURGER menu — pick your item, add it to the cart, then order via WhatsApp',qrTitle:'Scan the code to open the menu',qrSub:'Share the QR code or print it for the tables',qrDownload:'⬇ Download QR code',qrPrint:'🖨 Print code',cart:'🛒 Cart',call:'📞 Call',cartTitle:'Your cart',order:'Send order via WhatsApp 💬',add:'Add',currency:'SAR',empty:'Your cart is empty — add an item from the menu',total:'Total',cats:{'برجر':'Burgers','فرايز وإضافات':'Fries & Sides'},labels:{'وجبة':'Meal','برقر':'Burger','سندوتش':'Sandwich','طلب':'Order'},added:(n,l)=>`Added ${n} (${l}) to cart 🛒`,waHead:'New order from LAM SMASH menu 🍔',waTotal:'Total'}
+};
+let lang = localStorage.getItem('lam-lang') === 'en' ? 'en' : 'ar';
 const cart = {};
 const $ = (s) => document.querySelector(s);
-
+const t = () => T[lang];
+const nameOf = (item) => lang === 'en' ? item.en : item.ar;
+const labelOf = (label) => t().labels[label] || label;
 function renderMenu() {
   const cats = [...new Set(menu.map(m => m.cat))];
   $('#menu').innerHTML = cats.map(cat => `
-    <section><h2 class="section reveal">${cat}</h2><div class="grid">
-    ${menu.filter(m => m.cat === cat).map((item, i) => `
-      <article class="card reveal" style="transition-delay:${(i % 3) * 90}ms">
-        ${item.img ? `<div class="img-wrap"><img src="${item.img}" alt="${item.en}" loading="lazy"></div>` : `<div class="no-img">🧀<span>${item.ar}</span></div>`}
-        <h3>${item.en}</h3><h4>${item.ar}</h4>
-        <div class="options">${item.options.map(([label, price]) => `<button class="add-btn" data-id="${item.id}" data-label="${label}" data-price="${price}"><span>${label} · ${price} ر.س</span><span class="plus">+ أضف</span></button>`).join('')}</div>
+    <section><h2 class="section reveal">${t().cats[cat] || cat}</h2><div class="grid">
+    ${menu.filter(m => m.cat === cat).map((item,i) => `
+      <article class="card reveal" style="transition-delay:${(i%3)*90}ms">
+        ${item.img ? `<div class="img-wrap"><img src="${item.img}" alt="${nameOf(item)}" loading="lazy"></div>` : `<div class="no-img">🧀<span>${nameOf(item)}</span></div>`}
+        <h3>${nameOf(item)}</h3>
+        <div class="options">${item.options.map(([label,price]) => `<button class="add-btn" data-id="${item.id}" data-label="${label}" data-price="${price}"><span>${labelOf(label)} · ${price} ${t().currency}</span><span class="plus">+ ${t().add}</span></button>`).join('')}</div>
       </article>`).join('')}
     </div></section>`).join('');
   document.querySelectorAll('.add-btn').forEach(btn => btn.addEventListener('click', () => add(btn)));
@@ -32,33 +39,52 @@ function renderMenu() {
 function add(btn) {
   const item = menu.find(m => m.id === btn.dataset.id);
   const key = item.id + '-' + btn.dataset.label;
-  cart[key] = cart[key] || { name: item.ar, label: btn.dataset.label, price: +btn.dataset.price, qty: 0 };
+  cart[key] = cart[key] || { id:item.id, label:btn.dataset.label, price:+btn.dataset.price, qty:0 };
   cart[key].qty++;
   renderCart();
-  const t = $('#toast'); t.textContent = `أُضيف ${item.ar} (${btn.dataset.label}) إلى السلة 🛒`; t.hidden = false;
-  clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 1800);
+  const toast = $('#toast'); toast.textContent = t().added(nameOf(item), labelOf(btn.dataset.label)); toast.hidden = false;
+  clearTimeout(toast._h); toast._h = setTimeout(() => toast.hidden = true, 1800);
 }
 function renderCart() {
   const lines = Object.entries(cart);
-  const count = lines.reduce((s, [, v]) => s + v.qty, 0);
-  const total = lines.reduce((s, [, v]) => s + v.qty * v.price, 0);
+  const count = lines.reduce((s,[,v]) => s + v.qty, 0);
+  const total = lines.reduce((s,[,v]) => s + v.qty * v.price, 0);
   $('#cart-count').textContent = count;
   $('#cart-count').style.display = count ? '' : 'none';
-  $('#cart-body').innerHTML = lines.length === 0 ? '<p class="empty">السلة فارغة — أضف صنفاً من المنيو</p>' :
-    lines.map(([key, v]) => `<div class="cart-line"><div><strong>${v.name}</strong><small>${v.label} · ${v.price} ر.س</small></div><div class="qty"><button data-k="${key}" data-d="1">+</button><span>${v.qty}</span><button data-k="${key}" data-d="-1">−</button></div><strong>${v.qty * v.price} ر.س</strong></div>`).join('') +
-    `<div class="total"><span>الإجمالي</span><strong>${total} ر.س</strong></div>`;
+  $('#cart-body').innerHTML = lines.length === 0 ? `<p class="empty">${t().empty}</p>` :
+    lines.map(([key,v]) => { const item = menu.find(m => m.id === v.id); return `<div class="cart-line"><div><strong>${nameOf(item)}</strong><small>${labelOf(v.label)} · ${v.price} ${t().currency}</small></div><div class="qty"><button data-k="${key}" data-d="-1">−</button><b>${v.qty}</b><button data-k="${key}" data-d="1">+</button></div></div>`; }).join('') +
+    `<div class="total"><span>${t().total}</span><strong>${total} ${t().currency}</strong></div>`;
   document.querySelectorAll('.qty button').forEach(b => b.addEventListener('click', () => {
     cart[b.dataset.k].qty += +b.dataset.d;
     if (cart[b.dataset.k].qty <= 0) delete cart[b.dataset.k];
     renderCart();
   }));
-  const text = ['طلب جديد من منيو LAM SMASH 🍔', ...lines.map(([, v]) => `• ${v.name} (${v.label}) × ${v.qty} = ${v.qty * v.price} ر.س`), `الإجمالي: ${total} ر.س`].join('\n');
+  const text = [t().waHead, ...lines.map(([,v]) => { const item = menu.find(m => m.id === v.id); return `• ${nameOf(item)} (${labelOf(v.label)}) ×${v.qty} = ${v.qty*v.price} ${t().currency}`; }), `${t().waTotal}: ${total} ${t().currency}`].join('\n');
   const order = $('#order-btn');
   order.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   order.style.display = lines.length ? '' : 'none';
 }
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t().dir;
+  localStorage.setItem('lam-lang', lang);
+  const set = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
+  set('#lang-toggle', '🌐 ' + t().toggle);
+  set('#menu-word', t().menuWord);
+  set('#hero-sub', t().hero);
+  set('#qr-title', t().qrTitle);
+  set('#qr-sub', t().qrSub);
+  set('#qr-download', t().qrDownload);
+  set('#qr-print', t().qrPrint);
+  set('#cart-label', t().cart);
+  set('#call-btn', t().call);
+  set('#cart-title', t().cartTitle);
+  set('#order-btn', t().order);
+  renderMenu();
+  renderCart();
+}
+$('#lang-toggle').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); });
 $('#cart-fab').addEventListener('click', () => $('#overlay').hidden = false);
 $('#close-cart').addEventListener('click', () => $('#overlay').hidden = true);
 $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') e.target.hidden = true; });
-renderMenu();
-renderCart();
+applyLang();
