@@ -8,7 +8,7 @@ const menu = [
   { id:'steak', cat:'برجر', en:'Steak', ar:'استيك | Steak', img:'steak.jpg', options:[['وجبة',37],['سندوتش',27]] },
   { id:'spiced', cat:'فرايز وإضافات', en:'SPICED FRIES', ar:'فرايز مبهر', img:'fr.jpg', options:[['طلب',8]] },
   { id:'truffle', cat:'فرايز وإضافات', en:'TRUFFLE FRIES', ar:'فرايز ترافل', img:'tr.jpg', options:[['طلب',26]] },
-  { id:'parmesan', cat:'فرايز وإضافات', en:'PARMESAN', ar:'برميزان', img:null, options:[['طلب',26]] },
+  { id:'parmesan', cat:'فرايز وإضافات', en:'PARMESAN', ar:'برميزان', img:'parmesan.jpg', options:[['طلب',26]] },
   { id:'sauces', cat:'فرايز وإضافات', en:'SAUCES', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
 ];
 const cart = {};
