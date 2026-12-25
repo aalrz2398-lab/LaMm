@@ -13,8 +13,8 @@ const menu = [
   { id:'sauces', cat:'فرايز وإضافات', en:'LAM SMASH SAUCE + CLASSIC SAUCE', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
 ];
 const T = {
-  ar:{dir:'rtl',toggle:'English',notice:'🚫 لا يتوفر توصيل حالياً، لتأكيد الطلب يرجى الاتصال 📱 0580110139',menuWord:'MENU',hero:'منيو لام سماش برجر — اختر صنفك وأضفه للسلة ثم اطلب عبر واتساب',qrTitle:'امسح الرمز لفتح المنيو',qrSub:'شارك رمز QR أو اطبعه لوضعه على الطاولات',qrDownload:'⬇ تحميل رمز QR',qrPrint:'🖨 طباعة الرمز',cart:'🛒 السلة',call:'📱 0580110139',cartTitle:'سلة الطلب',order:'إرسال الطلب عبر واتساب 💬',add:'أضف',currency:'ر.س',empty:'السلة فارغة — أضف صنفاً من المنيو',total:'الإجمالي',cats:{'برجر':'برجر','فرايز وإضافات':'فرايز وإضافات'},labels:{'وجبة':'وجبة','برقر':'برقر','سندوتش':'سندوتش','طلب':'طلب'},added:(n,l)=>`أُضيف ${n} (${l}) إلى السلة 🛒`,waHead:'طلب جديد من منيو LAM SMASH 🍔',waTotal:'الإجمالي'},
-  en:{dir:'ltr',toggle:'العربية',notice:'🚫 Delivery is not available currently. To confirm your order, please call 📱 0580110139',menuWord:'MENU',hero:'LAM SMASH BURGER menu — pick your item, add it to the cart, then order via WhatsApp',qrTitle:'Scan the code to open the menu',qrSub:'Share the QR code or print it for the tables',qrDownload:'⬇ Download QR code',qrPrint:'🖨 Print code',cart:'🛒 Cart',call:'📱 0580110139',cartTitle:'Your cart',order:'Send order via WhatsApp 💬',add:'Add',currency:'SAR',empty:'Your cart is empty — add an item from the menu',total:'Total',cats:{'برجر':'Burgers','فرايز وإضافات':'Fries & Sides'},labels:{'وجبة':'Meal','برقر':'Burger','سندوتش':'Sandwich','طلب':'Order'},added:(n,l)=>`Added ${n} (${l}) to cart 🛒`,waHead:'New order from LAM SMASH menu 🍔',waTotal:'Total'}
+  ar:{dir:'rtl',toggle:'English',notice:'🚫 لا يتوفر توصيل حالياً، لتأكيد الطلب يرجى الاتصال 📱 0580110139',menuWord:'MENU',hero:'منيو لام سماش برجر — اختر صنفك وأضفه للسلة ثم اطلب عبر واتساب',hours:'🕐 أوقات الدوام: من 1 ظهراً إلى 3 صباحاً',baconBtn:'🥓 تعرف وش الفرق بين البيكن ولام سماش؟',baconNote:'البيكن هو نفسه برجر لام سماش مع إضافة لحم مقدد (بيكن) وصوص مختلف يعطيه نكهة أغنى.',qrTitle:'امسح الرمز لفتح المنيو',qrSub:'شارك رمز QR أو اطبعه لوضعه على الطاولات',qrDownload:'⬇ تحميل رمز QR',qrPrint:'🖨 طباعة الرمز',cart:'🛒 السلة',call:'📱 0580110139',cartTitle:'سلة الطلب',order:'إرسال الطلب عبر واتساب 💬',add:'أضف',currency:'ر.س',empty:'السلة فارغة — أضف صنفاً من المنيو',total:'الإجمالي',cats:{'برجر':'برجر','فرايز وإضافات':'فرايز وإضافات'},labels:{'وجبة':'وجبة','برقر':'برقر','سندوتش':'سندوتش','طلب':'طلب'},added:(n,l)=>`أُضيف ${n} (${l}) إلى السلة 🛒`,waHead:'طلب جديد من منيو LAM SMASH 🍔',waTotal:'الإجمالي'},
+  en:{dir:'ltr',toggle:'العربية',notice:'🚫 Delivery is not available currently. To confirm your order, please call 📱 0580110139',menuWord:'MENU',hero:'LAM SMASH BURGER menu — pick your item, add it to the cart, then order via WhatsApp',hours:'🕐 Opening hours: 1 PM to 3 AM',baconBtn:"🥓 What's the difference between Bacon and LAM SMASH?",baconNote:'The Bacon is the same LAM SMASH burger with added bacon and a different sauce for a richer flavour.',qrTitle:'Scan the code to open the menu',qrSub:'Share the QR code or print it for the tables',qrDownload:'⬇ Download QR code',qrPrint:'🖨 Print code',cart:'🛒 Cart',call:'📱 0580110139',cartTitle:'Your cart',order:'Send order via WhatsApp 💬',add:'Add',currency:'SAR',empty:'Your cart is empty — add an item from the menu',total:'Total',cats:{'برجر':'Burgers','فرايز وإضافات':'Fries & Sides'},labels:{'وجبة':'Meal','برقر':'Burger','سندوتش':'Sandwich','طلب':'Order'},added:(n,l)=>`Added ${n} (${l}) to cart 🛒`,waHead:'New order from LAM SMASH menu 🍔',waTotal:'Total'}
 };
 let lang = store.get() === 'en' ? 'en' : 'ar';
 const cart = {};
@@ -75,6 +75,9 @@ function applyLang() {
   set('#cart-notice', t().notice);
   set('#menu-word', t().menuWord);
   set('#hero-sub', t().hero);
+  set('#hours', t().hours);
+  set('#bacon-btn', t().baconBtn);
+  set('#bacon-note', t().baconNote);
   set('#qr-title', t().qrTitle);
   set('#qr-sub', t().qrSub);
   set('#qr-download', t().qrDownload);
@@ -88,6 +91,7 @@ function applyLang() {
 }
 ensureControls();
 $('#lang-toggle').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+const baconBtn = $('#bacon-btn'); if (baconBtn) baconBtn.onclick = () => { const n = $('#bacon-note'); if (n) { n.hidden = !n.hidden; baconBtn.setAttribute('aria-expanded', String(!n.hidden)); } };
 const fab = $('#cart-fab'); if (fab) fab.onclick = () => { const o = $('#overlay'); if (o) o.hidden = false; };
 const closeBtn = $('#close-cart'); if (closeBtn) closeBtn.onclick = () => { const o = $('#overlay'); if (o) o.hidden = true; };
 const overlay = $('#overlay'); if (overlay) overlay.onclick = (e) => { if (e.target.id === 'overlay') e.target.hidden = true; };
