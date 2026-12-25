@@ -12,8 +12,8 @@ const menu = [
   { id:'sauces', cat:'فرايز وإضافات', en:'LAM SMASH SAUCE + CLASSIC SAUCE', ar:'صوص لام سماش + صوص كلاسيك', img:'so.jpg', options:[['طلب',3]] },
 ];
 const T = {
-  ar:{dir:'rtl',toggle:'English',menuWord:'MENU',hero:'منيو لام سماش برجر — اختر صنفك وأضفه للسلة ثم اطلب عبر واتساب',qrTitle:'امسح الرمز لفتح المنيو',qrSub:'شارك رمز QR أو اطبعه لوضعه على الطاولات',qrDownload:'⬇ تحميل رمز QR',qrPrint:'🖨 طباعة الرمز',cart:'🛒 السلة',call:'📞 اتصال',cartTitle:'سلة الطلب',order:'إرسال الطلب عبر واتساب 💬',add:'أضف',currency:'ر.س',empty:'السلة فارغة — أضف صنفاً من المنيو',total:'الإجمالي',cats:{'برجر':'برجر','فرايز وإضافات':'فرايز وإضافات'},labels:{'وجبة':'وجبة','برقر':'برقر','سندوتش':'سندوتش','طلب':'طلب'},added:(n,l)=>`أُضيف ${n} (${l}) إلى السلة 🛒`,waHead:'طلب جديد من منيو LAM SMASH 🍔',waTotal:'الإجمالي'},
-  en:{dir:'ltr',toggle:'العربية',menuWord:'MENU',hero:'LAM SMASH BURGER menu — pick your item, add it to the cart, then order via WhatsApp',qrTitle:'Scan the code to open the menu',qrSub:'Share the QR code or print it for the tables',qrDownload:'⬇ Download QR code',qrPrint:'🖨 Print code',cart:'🛒 Cart',call:'📞 Call',cartTitle:'Your cart',order:'Send order via WhatsApp 💬',add:'Add',currency:'SAR',empty:'Your cart is empty — add an item from the menu',total:'Total',cats:{'برجر':'Burgers','فرايز وإضافات':'Fries & Sides'},labels:{'وجبة':'Meal','برقر':'Burger','سندوتش':'Sandwich','طلب':'Order'},added:(n,l)=>`Added ${n} (${l}) to cart 🛒`,waHead:'New order from LAM SMASH menu 🍔',waTotal:'Total'}
+  ar:{dir:'rtl',toggle:'English',notice:'🚫 لا يتوفر توصيل حالياً، لتأكيد الطلب يرجى الاتصال 📱 0580110139',menuWord:'MENU',hero:'منيو لام سماش برجر — اختر صنفك وأضفه للسلة ثم اطلب عبر واتساب',qrTitle:'امسح الرمز لفتح المنيو',qrSub:'شارك رمز QR أو اطبعه لوضعه على الطاولات',qrDownload:'⬇ تحميل رمز QR',qrPrint:'🖨 طباعة الرمز',cart:'🛒 السلة',call:'📱 0580110139',cartTitle:'سلة الطلب',order:'إرسال الطلب عبر واتساب 💬',add:'أضف',currency:'ر.س',empty:'السلة فارغة — أضف صنفاً من المنيو',total:'الإجمالي',cats:{'برجر':'برجر','فرايز وإضافات':'فرايز وإضافات'},labels:{'وجبة':'وجبة','برقر':'برقر','سندوتش':'سندوتش','طلب':'طلب'},added:(n,l)=>`أُضيف ${n} (${l}) إلى السلة 🛒`,waHead:'طلب جديد من منيو LAM SMASH 🍔',waTotal:'الإجمالي'},
+  en:{dir:'ltr',toggle:'العربية',notice:'🚫 Delivery is not available currently. To confirm your order, please call 📱 0580110139',menuWord:'MENU',hero:'LAM SMASH BURGER menu — pick your item, add it to the cart, then order via WhatsApp',qrTitle:'Scan the code to open the menu',qrSub:'Share the QR code or print it for the tables',qrDownload:'⬇ Download QR code',qrPrint:'🖨 Print code',cart:'🛒 Cart',call:'📱 0580110139',cartTitle:'Your cart',order:'Send order via WhatsApp 💬',add:'Add',currency:'SAR',empty:'Your cart is empty — add an item from the menu',total:'Total',cats:{'برجر':'Burgers','فرايز وإضافات':'Fries & Sides'},labels:{'وجبة':'Meal','برقر':'Burger','سندوتش':'Sandwich','طلب':'Order'},added:(n,l)=>`Added ${n} (${l}) to cart 🛒`,waHead:'New order from LAM SMASH menu 🍔',waTotal:'Total'}
 };
 let lang = localStorage.getItem('lam-lang') === 'en' ? 'en' : 'ar';
 const cart = {};
@@ -70,6 +70,8 @@ function applyLang() {
   localStorage.setItem('lam-lang', lang);
   const set = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
   set('#lang-toggle', '🌐 ' + t().toggle);
+  set('#delivery-notice', t().notice);
+  set('#cart-notice', t().notice);
   set('#menu-word', t().menuWord);
   set('#hero-sub', t().hero);
   set('#qr-title', t().qrTitle);
