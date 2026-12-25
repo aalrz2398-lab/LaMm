@@ -8,6 +8,7 @@
 </head>
 <body>
 <main class="page">
+  <div id="delivery-notice" role="alert" style="background:#dc2626;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:14px 18px;border-radius:14px;margin-bottom:22px;box-shadow:0 10px 26px rgba(220,38,38,.45)">🚫 لا يتوفر توصيل حالياً، لتأكيد الطلب يرجى الاتصال 📱 <span dir="ltr">0580110139</span></div>
   <header class="hero reveal visible">
     <button id="lang-toggle" class="qr-btn" type="button" style="margin-bottom:14px">🌐 English</button>
     <p class="menu-word" id="menu-word">MENU</p>
@@ -29,15 +30,16 @@
   </section>
 </main>
 <button id="cart-fab" class="cart-fab"><span id="cart-label">🛒 السلة</span><span id="cart-count" class="cart-count" style="display:none">0</span></button>
-<a id="call-btn" class="call" href="tel:0580110139">📞 اتصال</a>
+<a id="call-btn" class="call" href="tel:0580110139" aria-label="0580110139">📱 <span dir="ltr">0580110139</span></a>
 <div id="toast" class="toast" hidden></div>
 <div id="overlay" class="overlay" hidden>
   <aside class="drawer">
     <div class="drawer-head"><h2 id="cart-title">سلة الطلب</h2><button id="close-cart" class="close">✕</button></div>
+    <div id="cart-notice" role="alert" style="background:#dc2626;color:#fff;font-weight:800;text-align:center;padding:12px 14px;border-radius:12px;margin-bottom:14px">🚫 لا يتوفر توصيل حالياً، لتأكيد الطلب يرجى الاتصال 📱 <span dir="ltr">0580110139</span></div>
     <div id="cart-body"></div>
     <a id="order-btn" class="order-btn" href="https://wa.me/966580110139" target="_blank" rel="noreferrer" style="display:none">إرسال الطلب عبر واتساب 💬</a>
   </aside>
 </div>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>
