@@ -1,3 +1,4 @@
+/* LAM SMASH chat agent — built from scratch per owner instructions */
 (function () {
   if (document.getElementById('lam-chat-btn')) return;
   var PHONE = '0580110139';
@@ -6,7 +7,7 @@
     { id: 'bacon', ar: 'برجر لام سماش بيكن', en: 'LAM SMASH Bacon Burger', options: [['وجبة', 36], ['برقر', 27]] },
     { id: 'maple', ar: 'برجر ميبل دجاج', en: 'Maple Chicken Burger', options: [['وجبة', 36], ['برقر', 27]] },
     { id: 'classic', ar: 'برجر دجاج كلاسيك', en: 'Classic Chicken Burger', options: [['وجبة', 30], ['برقر', 20]] },
-    { id: 'steak', ar: 'استيك', en: 'Steak', options: [['وجبة', 37], ['سندوتش', 27]] },
+    { id: 'steak', ar: 'استيك', en: 'STEAK SANDWICH', options: [['وجبة', 37], ['سندوتش', 27]] },
     { id: 'spiced', ar: 'فرايز مبهر', en: 'Spiced Fries', options: [['طلب', 8]] },
     { id: 'truffle', ar: 'فرايز ترافل', en: 'Truffle Fries', options: [['طلب', 26]] },
     { id: 'parmesan', ar: 'برميزان فرايز', en: 'Parmesan Fries', options: [['طلب', 26]] },
@@ -25,12 +26,12 @@
     return FALLBACK;
   }
   var T = {
-    ar: { btn: '💬 اسألنا', title: 'مساعد LAM SMASH', sub: 'اسأل عن المنيو والأسعار', ph: 'اكتب سؤالك هنا…', send: 'إرسال',
-      welcome: 'أهلاً بك في LAM SMASH 🍔 اسألني عن الأسعار، أوقات الدوام، التوصيل، أو كيف تطلب عبر واتساب.',
-      chips: ['المنيو والأسعار', 'أوقات الدوام', 'هل يوجد توصيل؟', 'كيف أطلب عبر واتساب؟'] },
-    en: { btn: '💬 Ask us', title: 'LAM SMASH Assistant', sub: 'Ask about the menu and prices', ph: 'Type your question…', send: 'Send',
-      welcome: 'Welcome to LAM SMASH 🍔 Ask me about prices, opening hours, delivery, or how to order via WhatsApp.',
-      chips: ['Menu and prices', 'Opening hours', 'Do you deliver?', 'How do I order via WhatsApp?'] }
+    ar: { btn: '💬 اسألنا', title: 'مساعد LAM SMASH', sub: 'أهلاً بك، كيف أقدر أخدمك؟', ph: 'اكتب سؤالك هنا…', send: 'إرسال',
+      welcome: 'أهلاً وسهلاً بك في LAM SMASH 🍔🌹\nتفضّل، اسألني عن:\n• أفضل طلب عندنا\n• الأسعار والمنيو\n• مكونات أي صنف\n• أوقات الدوام والتوصيل',
+      chips: ['وش أفضل طلب؟', 'المنيو والأسعار', 'أوقات الدوام', 'هل يوجد توصيل؟'] },
+    en: { btn: '💬 Ask us', title: 'LAM SMASH Assistant', sub: 'Welcome, how can I help?', ph: 'Type your question…', send: 'Send',
+      welcome: 'Welcome to LAM SMASH 🍔🌹\nPlease ask me about:\n• Our best item\n• Menu and prices\n• Ingredients of any item\n• Opening hours and delivery',
+      chips: ['What is your best item?', 'Menu and prices', 'Opening hours', 'Do you deliver?'] }
   };
   var css = document.createElement('style');
   css.textContent =
@@ -42,7 +43,7 @@
     '.lam-chat-head b{font-size:16px;display:block}.lam-chat-head small{opacity:.9;display:block}' +
     '#lam-chat-close{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}' +
     '#lam-chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}' +
-    '.lam-msg{max-width:86%;padding:10px 13px;border-radius:15px;line-height:1.65;white-space:pre-line;word-break:break-word;font-size:15px}' +
+    '.lam-msg{max-width:88%;padding:10px 13px;border-radius:15px;line-height:1.7;white-space:pre-line;word-break:break-word;font-size:15px}' +
     '.lam-msg.bot{background:#2c2c2c;align-self:flex-start;border-bottom-left-radius:4px}' +
     '.lam-msg.user{background:#0a7d4f;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}' +
     '#lam-chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}' +
@@ -66,9 +67,10 @@
   var input = panel.querySelector('#lam-chat-input');
   var chipsBox = panel.querySelector('#lam-chat-chips');
   var welcomed = false, userSpoke = false;
+  function clean(s) { return String(s == null ? '' : s).replace(/undefined/g, '').trim(); }
   function addMsg(text, who) {
     var d = document.createElement('div');
-    d.className = 'lam-msg ' + who; d.textContent = String(text == null ? '' : text).replace(/undefined/g, '').trim();
+    d.className = 'lam-msg ' + who; d.textContent = clean(text);
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
   }
   function applyLang() {
@@ -105,13 +107,14 @@
     ['classic', ['كلاسيك', 'classic']],
     ['lam', ['لام سماش', 'lam smash', 'لام']]
   ];
-  function findItem(q) {
+  function itemById(id) {
     var items = menuItems();
-    for (var i = 0; i < ALIASES.length; i++) {
-      if (has(q, ALIASES[i][1])) {
-        for (var j = 0; j < items.length; j++) if (items[j] && items[j].id === ALIASES[i][0]) return items[j];
-      }
-    }
+    for (var i = 0; i < items.length; i++) if (items[i] && items[i].id === id) return items[i];
+    return null;
+  }
+  function findItem(q) {
+    for (var i = 0; i < ALIASES.length; i++) if (has(q, ALIASES[i][1])) { var it = itemById(ALIASES[i][0]); if (it) return it; }
+    var items = menuItems();
     for (var k = 0; k < items.length; k++) {
       if (!items[k]) continue;
       if ((items[k].ar && q.indexOf(norm(items[k].ar)) !== -1) || (items[k].en && q.indexOf(norm(items[k].en)) !== -1)) return items[k];
@@ -133,55 +136,120 @@
     }).filter(Boolean).join(l === 'ar' ? '، ' : ', ');
     return opts ? (name + ' — ' + opts) : name;
   }
+  function priceSuffix(id, l) {
+    var it = itemById(id); if (!it) return '';
+    return '\n💰 ' + itemLine(it, l) + '.';
+  }
   function answer(raw) {
     var isAr = /[\u0600-\u06FF]/.test(raw);
     var l = isAr ? 'ar' : (/[a-zA-Z]/.test(raw) ? 'en' : (siteLang() === 'en' ? 'en' : 'ar'));
     var q = norm(raw);
-    if (has(q, ['فرق', 'difference', 'different', 'diff'])) {
-      return l === 'ar'
-        ? 'الفرق بسيط 🥓 برجر البيكن هو نفس برجر لام سماش، لكن مع لحم مقدد (بيكن) وصوص مختلف. لام سماش: وجبة 35 ر.س / برقر 25 ر.س، والبيكن: وجبة 36 ر.س / برقر 27 ر.س.'
-        : 'The difference is simple 🥓 The Bacon burger is the same as the LAM SMASH burger, but with bacon and a different sauce. LAM SMASH: meal 35 SAR / burger 25 SAR; Bacon: meal 36 SAR / burger 27 SAR.';
+    var hi = l === 'ar' ? 'بكل سرور 🌹\n' : 'With pleasure 🌹\n';
+    var priceAsk = has(q, ['سعر', 'بكم', 'price', 'cost', 'how much']);
+    /* 1) Best / most popular item */
+    if (has(q, ['افضل', 'يمشي', 'الاكثر', 'اكثر طلب', 'تنصح', 'ترشح', 'مشهور', 'best', 'popular', 'recommend', 'most ordered', 'most sold', 'favourite', 'favorite'])) {
+      return hi + (l === 'ar'
+        ? 'أفضل طلب عندنا واللي يمشي أكثر هو:\n🍔 لام سماش (LAM SMASH)\nجرّبه وإن شاء الله يعجبك 😊'
+        : 'Our best and most popular item is:\n🍔 LAM SMASH\nGive it a try, we hope you love it 😊') + priceSuffix('lam', l);
     }
+    /* 3) Difference between the chicken items */
+    var diffAsk = has(q, ['فرق', 'difference', 'different', 'diff', 'vs']);
+    if (diffAsk && has(q, ['دجاج', 'ميبل', 'كلاسيك', 'chicken', 'maple', 'classic'])) {
+      return hi + (l === 'ar'
+        ? 'الفرق بين أصناف الدجاج:\n• الميبل (Maple): دجاج مغمّس في صوص الميبل مع شوية حرارة 🌶️\n• الكلاسيك: دجاج كرسبي عادي 🍗'
+        : 'The difference between our chicken items:\n• Maple: chicken dipped in maple sauce with a little heat 🌶️\n• Classic: regular crispy chicken 🍗');
+    }
+    /* 2) General difference question */
+    if (diffAsk) {
+      return hi + (l === 'ar'
+        ? 'الفرق بين الأصناف موجود وموضّح في المنيو 📋\nوأشهر فرق يسأل عنه الزبائن:\n• البيكن: نفس برجر لام سماش، لكن مع لحم مقدد (بيكن) وصوص مختلف 🥓\n• لام سماش: البرجر الأساسي عندنا 🍔'
+        : 'The differences between items are shown and explained in the menu 📋\nThe one customers ask about most:\n• Bacon: the same LAM SMASH burger, but with bacon and a different sauce 🥓\n• LAM SMASH: our signature burger 🍔');
+    }
+    /* 7) Drinks */
+    if (has(q, ['مشروبات', 'مشروب', 'بيبسي', 'سفن', 'حمضيات', 'ديو', 'مياه', 'ماء', 'غازي', 'drinks', 'drink', 'soda', 'pepsi', '7up', 'dew', 'water'])) {
+      return hi + (l === 'ar'
+        ? 'المشروبات المتوفرة عندنا 🥤:\n• بيبسي عادي\n• بيبسي دايت\n• سفن أب\n• حمضيات\n• ديو\n• مياه'
+        : 'Our available drinks 🥤:\n• Regular Pepsi\n• Diet Pepsi\n• 7UP\n• Citrus (Hamdhiyat)\n• Mountain Dew\n• Water');
+    }
+    /* 5) Truffle */
+    if (has(q, ['ترافل', 'truffle']) && !priceAsk) {
+      return hi + (l === 'ar'
+        ? 'الترافل عندنا 🍟:\n• صوص ترافل\n• بصل مكرمل\n• هالبينو 🌶️'
+        : 'Our truffle fries 🍟:\n• Truffle sauce\n• Caramelized onions\n• Jalapeño 🌶️') + priceSuffix('truffle', l);
+    }
+    /* 6) Parmesan */
+    if (has(q, ['برميزان', 'بارميزان', 'parmesan']) && !priceAsk) {
+      return hi + (l === 'ar'
+        ? 'البرميزان عندنا 🍟:\n• صوص ترافل\n• جبنة برميزان 🧀\n• بصل أخضر'
+        : 'Our parmesan fries 🍟:\n• Truffle sauce\n• Parmesan cheese 🧀\n• Green onions') + priceSuffix('parmesan', l);
+    }
+    /* 4) Ingredients */
+    if (has(q, ['داخل', 'مكونات', 'مكوناته', 'يحتوي', 'وش فيه', 'ايش فيه', 'ماذا فيه', 'ingredients', 'inside', 'contain', "what's in", 'what is in'])) {
+      if (has(q, ['ستيك', 'استيك', 'steak'])) {
+        return hi + (l === 'ar'
+          ? 'الستيك عندنا فيه 🥩:\n• جبنة 🧀\n• صوص\n• خس 🥬'
+          : 'Our steak has 🥩:\n• Cheese 🧀\n• Sauce\n• Lettuce 🥬');
+      }
+      if (has(q, ['دجاج', 'ميبل', 'كلاسيك', 'chicken', 'maple', 'classic'])) {
+        return hi + (l === 'ar'
+          ? 'برجر الدجاج عندنا فيه 🍗:\n• جبنة 🧀\n• صوص\n• خس 🥬'
+          : 'Our chicken burger has 🍗:\n• Cheese 🧀\n• Sauce\n• Lettuce 🥬');
+      }
+      if (has(q, ['لحم', 'بيكن', 'لام', 'beef', 'meat', 'bacon', 'lam'])) {
+        return hi + (l === 'ar'
+          ? 'برجر اللحم عندنا فيه 🍔:\n• جبنة 🧀\n• صوص\nفقط، بدون خس 😊'
+          : 'Our beef burger has 🍔:\n• Cheese 🧀\n• Sauce\nOnly — no lettuce 😊');
+      }
+      return hi + (l === 'ar'
+        ? 'مكونات البرجر عندنا باختصار 🍔:\n• اللحم: جبنة وصوص فقط (بدون خس)\n• الدجاج: جبنة وصوص وخس\n• الستيك: جبنة وصوص وخس'
+        : 'Our burger ingredients in short 🍔:\n• Beef: cheese and sauce only (no lettuce)\n• Chicken: cheese, sauce and lettuce\n• Steak: cheese, sauce and lettuce');
+    }
+    /* Item prices from the site menu data */
     var item = findItem(q);
-    if (item) return (l === 'ar' ? 'سعر ' : 'Price of ') + itemLine(item, l) + '.';
+    if (item) {
+      return hi + (l === 'ar' ? 'سعر ' : 'Price of ') + itemLine(item, l) + '. 😊';
+    }
     if (has(q, ['توصيل', 'دليفري', 'delivery', 'deliver'])) {
-      return l === 'ar'
-        ? 'لا يتوفر توصيل حالياً 🚫 لتأكيد طلبك يرجى الاتصال على 📱 ' + PHONE + '.'
-        : 'Delivery is not available at the moment 🚫 To confirm your order, please call 📱 ' + PHONE + '.';
+      return hi + (l === 'ar'
+        ? 'لا يتوفر توصيل حالياً 🚫\nولتأكيد طلبك يرجى الاتصال على:\n📱 ' + PHONE
+        : 'Delivery is not available at the moment 🚫\nTo confirm your order, please call:\n📱 ' + PHONE);
     }
     if (has(q, ['دوام', 'ساعات', 'يفتح', 'يقفل', 'متى', 'مواعيد', 'اوقات', 'أوقات', 'hours', 'open', 'close', 'when'])) {
-      return l === 'ar'
-        ? 'أوقات الدوام 🕐 من 1 ظهراً إلى 3 صباحاً.'
-        : 'Opening hours 🕐 from 1 PM to 3 AM.';
+      return hi + (l === 'ar'
+        ? 'أوقات الدوام 🕐:\nمن 1 ظهراً إلى 3 صباحاً'
+        : 'Opening hours 🕐:\nFrom 1 PM to 3 AM');
     }
     if (has(q, ['واتساب', 'whatsapp', 'اطلب', 'طلب', 'order', 'سلة', 'cart'])) {
-      return l === 'ar'
-        ? 'للطلب عبر واتساب 🛒 اختر الصنف من المنيو واضغط «أضف» لإضافته إلى السلة، ثم افتح السلة وأكّد الطلب عبر واتساب. ولتأكيد الطلب اتصل على 📱 ' + PHONE + ' (لا يوجد توصيل حالياً).'
-        : 'To order via WhatsApp 🛒 pick an item from the menu, tap Add to put it in the cart, then open the cart and confirm via WhatsApp. To confirm your order call 📱 ' + PHONE + ' (no delivery at the moment).';
+      return hi + (l === 'ar'
+        ? 'طريقة الطلب عبر واتساب 🛒:\n1) اختر الصنف من المنيو واضغط «أضف»\n2) افتح السلة وراجع طلبك\n3) أكّد الطلب عبر واتساب\nولتأكيد الطلب اتصل على 📱 ' + PHONE + '\n(لا يوجد توصيل حالياً)'
+        : 'How to order via WhatsApp 🛒:\n1) Pick an item from the menu and tap Add\n2) Open the cart and review your order\n3) Confirm via WhatsApp\nTo confirm your order call 📱 ' + PHONE + '\n(No delivery at the moment)');
     }
     if (has(q, ['منيو', 'قائمه', 'قائمة', 'اسعار', 'أسعار', 'سعر', 'بكم', 'menu', 'price', 'prices', 'cost'])) {
       var lines = menuItems().map(function (it) { return '• ' + itemLine(it, l); }).filter(function (s) { return s.length > 2; });
-      return (l === 'ar' ? 'هذا منيونا وأسعارنا 🍔\n' : 'Here is our menu and prices 🍔\n') + lines.join('\n');
+      return hi + (l === 'ar' ? 'هذا منيونا وأسعارنا 🍔:\n' : 'Here is our menu and prices 🍔:\n') + lines.join('\n');
     }
     if (has(q, ['رقم', 'اتصال', 'جوال', 'هاتف', 'phone', 'call', 'number', 'contact'])) {
-      return l === 'ar' ? 'رقمنا 📱 ' + PHONE + ' — اتصل لتأكيد طلبك.' : 'Our number 📱 ' + PHONE + ' — call to confirm your order.';
+      return hi + (l === 'ar' ? 'رقمنا 📱 ' + PHONE + '\nاتصل بنا لتأكيد طلبك، ويسعدنا خدمتك 🌹' : 'Our number 📱 ' + PHONE + '\nCall us to confirm your order — happy to serve you 🌹');
     }
-    if (has(q, ['سلام', 'مرحبا', 'هلا', 'hello', 'hi', 'hey'])) return T[l].welcome;
-    return l === 'ar'
-      ? 'أقدر أساعدك في الأسعار والمنيو، أوقات الدوام (1 ظهراً إلى 3 صباحاً)، التوصيل، والطلب عبر واتساب. ولأي استفسار آخر اتصل على 📱 ' + PHONE + '.'
-      : 'I can help with menu prices, opening hours (1 PM to 3 AM), delivery, and ordering via WhatsApp. For anything else, call 📱 ' + PHONE + '.';
+    if (has(q, ['سلام', 'مرحبا', 'هلا', 'اهلا', 'hello', 'hi', 'hey'])) return T[l].welcome;
+    if (has(q, ['شكرا', 'مشكور', 'thanks', 'thank'])) {
+      return l === 'ar' ? 'العفو، سعيدين بخدمتك 🌹😊' : 'You are most welcome 🌹😊';
+    }
+    return hi + (l === 'ar'
+      ? 'أقدر أساعدك في:\n• أفضل طلب عندنا\n• الأسعار والمنيو\n• مكونات الأصناف\n• أوقات الدوام والتوصيل\nولأي استفسار آخر اتصل على 📱 ' + PHONE
+      : 'I can help you with:\n• Our best item\n• Menu and prices\n• Ingredients\n• Opening hours and delivery\nFor anything else, call 📱 ' + PHONE);
   }
   function ask(text) {
-    var q = String(text == null ? '' : text).trim(); if (!q) return;
+    var q = clean(text); if (!q) return;
     userSpoke = true;
     addMsg(q, 'user');
     setTimeout(function () {
       var reply;
       try { reply = answer(q); } catch (e) { reply = ''; }
-      reply = String(reply == null ? '' : reply).replace(/undefined/g, '').trim();
+      reply = clean(reply);
       if (!reply) reply = /[\u0600-\u06FF]/.test(q)
-        ? 'عذراً، جرّب تسألني عن الأسعار أو أوقات الدوام أو التوصيل، أو اتصل على 📱 ' + PHONE + '.'
-        : 'Sorry, please ask me about prices, opening hours or delivery, or call 📱 ' + PHONE + '.';
+        ? 'عذراً 🌹 جرّب تسألني عن أفضل طلب أو الأسعار أو أوقات الدوام، أو اتصل على 📱 ' + PHONE + '.'
+        : 'Sorry 🌹 please ask me about our best item, prices or opening hours, or call 📱 ' + PHONE + '.';
       addMsg(reply, 'bot');
     }, 250);
   }
