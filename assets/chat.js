@@ -20,9 +20,9 @@
   };
   var css = document.createElement('style');
   css.textContent =
-    '#lam-chat-btn{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9998;background:#0a7d4f;color:#fff;border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}' +
+    '#lam-chat-btn{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:9998;background:#0a7d4f;color:#fff;border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}' +
     '#lam-chat-btn:hover{background:#0b9660}' +
-    '#lam-chat-panel{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;width:min(370px,94vw);height:min(500px,72vh);background:#1b1b1b;color:#f5f5f5;border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;font:inherit}' +
+    '#lam-chat-panel{position:fixed;bottom:146px;left:50%;transform:translateX(-50%);z-index:9999;width:min(370px,94vw);height:min(500px,calc(100vh - 170px));background:#1b1b1b;color:#f5f5f5;border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;font:inherit}' +
     '#lam-chat-panel.open{display:flex}' +
     '.lam-chat-head{background:#0a7d4f;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}' +
     '.lam-chat-head b{font-size:16px;display:block}.lam-chat-head small{opacity:.9;display:block}' +
@@ -86,8 +86,8 @@
     ['steak', ['ستيك', 'استيك', 'steak']],
     ['parmesan', ['برميزان', 'بارميزان', 'parmesan']],
     ['truffle', ['ترافل', 'truffle']],
-    ['fries', ['مبهر', 'seasoned']],
-    ['sauce', ['صوص', 'sauce']],
+    ['spiced', ['مبهر', 'seasoned', 'spiced']],
+    ['sauces', ['صوص', 'sauce']],
     ['classic', ['كلاسيك', 'classic']],
     ['lam', ['لام سماش', 'lam smash', 'لام']]
   ];
@@ -99,15 +99,17 @@
       }
     }
     for (var k = 0; k < items.length; k++) {
-      if (q.indexOf(norm(items[k].name_ar)) !== -1 || q.indexOf(norm(items[k].name_en)) !== -1) return items[k];
+      if (q.indexOf(norm(items[k].ar)) !== -1 || q.indexOf(norm(items[k].en)) !== -1) return items[k];
     }
     return null;
   }
+  var LABEL_EN = { 'وجبة': 'Meal', 'برقر': 'Burger', 'سندوتش': 'Sandwich', 'طلب': 'Order' };
   function itemLine(item, l) {
-    var name = l === 'ar' ? item.name_ar : item.name_en;
+    var name = l === 'ar' ? item.ar : item.en;
     var opts = item.options.map(function (o) {
-      return (l === 'ar' ? o.label_ar : o.label_en) + ': ' + o.price + (l === 'ar' ? ' ر.س' : ' SAR');
-    }).join('، ');
+      var label = l === 'ar' ? o[0] : (LABEL_EN[o[0]] || o[0]);
+      return label + ': ' + o[1] + (l === 'ar' ? ' ر.س' : ' SAR');
+    }).join(l === 'ar' ? '، ' : ', ');
     return name + ' — ' + opts;
   }
   function answer(raw) {
